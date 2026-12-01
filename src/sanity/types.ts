@@ -1690,6 +1690,44 @@ export type Announcement = {
 	>
 }
 
+export type SanityReleaseMetadata = {
+	_type: 'sanity.releaseMetadata'
+	title?: string
+	description?: string
+	releaseType?: 'asap' | 'scheduled' | 'undecided'
+	intendedPublishAt?: string
+	cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+	_id: string
+	_type: 'system.release'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	name?: string
+	state?:
+		| 'active'
+		| 'archiving'
+		| 'unarchiving'
+		| 'archived'
+		| 'published'
+		| 'publishing'
+		| 'scheduled'
+		| 'scheduling'
+	error?: {
+		message?: string
+	}
+	publishAt?: string
+	publishedAt?: string
+	metadata?: SanityReleaseMetadata
+	finalDocumentStates?: Array<{
+		id?: string
+		_key: string
+	}>
+	userId?: string
+}
+
 export type SanityAssistInstructionTask = {
 	_type: 'sanity.assist.instructionTask'
 	path?: string
@@ -2012,6 +2050,8 @@ export type AllSanitySchemaTypes =
 	| Site
 	| Navigation
 	| Announcement
+	| SanityReleaseMetadata
+	| SystemRelease
 	| SanityAssistInstructionTask
 	| SanityAssistTaskStatus
 	| SanityAssistSchemaTypeAnnotations
@@ -7643,7 +7683,24 @@ export type NOT_FOUND_QUERY_RESULT = {
 // Variable: NOT_FOUND_METADATA_QUERY
 // Query: *[_type == 'page' && metadata.slug.current == '404'][0]{ metadata }
 export type NOT_FOUND_METADATA_QUERY_RESULT = {
-	metadata: Metadata | null
+	metadata: {
+		_type: 'metadata'
+		title?: string
+		description?: string
+		slug: {
+			_type: 'slug'
+			current: '404'
+			source?: string
+		}
+		image?: {
+			asset?: SanityImageAssetReference
+			media?: unknown
+			hotspot?: SanityImageHotspot
+			crop?: SanityImageCrop
+			_type: 'image'
+		}
+		noIndex?: boolean
+	}
 } | null
 
 // Source: src/lib/agent-directions.ts
@@ -7657,8 +7714,8 @@ export type AGENT_DIRECTIONS_QUERY_RESULT = {
 		description: string | null
 	} | null
 	pages: Array<{
-		title: string | 'Home' | null
-		slug: string | null
+		title: string | 'Home'
+		slug: string
 		description: string | null
 	}>
 	posts: Array<{
@@ -7826,7 +7883,7 @@ export type SEARCH_QUERY_RESULT = Array<
 			_id: string
 			_type: 'page'
 			title: string | null
-			slug: string | '/' | null
+			slug: string | '/'
 	  }
 >
 
