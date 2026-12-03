@@ -19,7 +19,13 @@ type Props = {
  * @param closeAfterNavigate - Closes the details element after a navigation event
  */
 export default function HoverDetails(props: Props) {
-	const { safeAreaOnHover, className, ...fallbackProps } = props
+	const {
+		safeAreaOnHover,
+		closeAfterNavigate,
+		delay,
+		className,
+		...fallbackProps
+	} = props
 
 	return (
 		<BrowserOnly
