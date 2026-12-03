@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
 	partialPrefetching: true,
 	cacheLife: { default: sanity },
 
+	turbopack: {
+		ignoreIssue: [
+			// Lightning CSS doesn't recognize newer pseudo-elements like ::scroll-button() yet
+			{ path: '**/src/app.css', title: /Parsing CSS source code failed/ },
+		],
+	},
+
 	images: {
 		localPatterns: [{ pathname: '/api/og' }],
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
