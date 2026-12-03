@@ -51,3 +51,5 @@ dist/
 
 # unlighthouse
 .unlighthouse/
+
+package-lock.json
