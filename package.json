@@ -57,5 +57,8 @@
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
+	},
+	"optionalDependencies": {
+		"lightningcss-linux-x64-gnu": "1.33.0"
 	}
 }
